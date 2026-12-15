@@ -25,7 +25,7 @@ esc = html.escape
 st.set_page_config(page_title="Dashboard Bangunan Banjarmasin", page_icon=str(Path(__file__).parent / "assets" / "logo.png"), layout="wide")
 
 # ---- peta 3D interaktif: halaman terpisah di GitHub Pages (dibuat oleh peta_3d/buat_peta3d.py) ----
-URL_PETA_3D = "https://muhammadnafisputra.github.io/visualisasi-data-bangunan/peta-3d/"
+URL_PETA_3D = "https://muhammadnafisputra.github.io/visualisasi-data-banjarmasin/peta-3d/"
 
 
 @st.cache_data
