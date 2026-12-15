@@ -1,7 +1,7 @@
 """Dashboard Kondisi Fisik dan Status Hunian Bangunan - Kota Banjarmasin (tema sasirangan).
 
 Jalankan : streamlit run app.py
-Data     : data/data_bangunan.xlsx (sheet pertama) atau unggah lewat sidebar.
+Data     : data/data_bangunan.xlsx (sheet pertama).
 Struktur : grafik.py (7 visualisasi) · app.py (tampilan). Dashboard hanya menyajikan data,
            insight dan rekomendasi ada di poster dan laporan.
 """
@@ -92,9 +92,6 @@ section[data-testid="stSidebar"] {{background:#EBDDD0;}}
 </style>""", unsafe_allow_html=True)
 
 # ======================= data =======================
-muat = st.cache_data(g.muat)
-
-
 @st.cache_data
 def muat_file(path: str, versi: float):
     """Data bawaan; 'versi' = waktu ubah file, jadi cache otomatis diperbarui saat file data diganti."""
@@ -103,13 +100,10 @@ def muat_file(path: str, versi: float):
 if hasattr(st, "logo"):
     st.logo(str(Path(__file__).parent / "assets" / "logo.png"), size="large")
 st.sidebar.header("Filter")
-unggah = st.sidebar.file_uploader("Ganti data (opsional, .xlsx)", type=["xlsx"])
-if unggah is not None:
-    df = muat(unggah)
-elif g.DATA_FILE.exists():
+if g.DATA_FILE.exists():
     df = muat_file(str(g.DATA_FILE), g.DATA_FILE.stat().st_mtime)
 else:
-    st.error("Data tidak ditemukan. Taruh file di data/data_bangunan.xlsx atau unggah lewat sidebar.")
+    st.error("Data tidak ditemukan. Taruh file di data/data_bangunan.xlsx.")
     st.stop()
 hilang = [c for c in g.WAJIB if c not in df.columns]
 if hilang:
